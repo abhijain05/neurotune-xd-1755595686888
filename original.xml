@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WebDynpro xmlns="http://www.sap.com/wd/webdynpro">
+  <View name="CustomizingRequestView">
+    <Title>Customizing request in SAP</Title>
+    <Group id="dialogContent" layout="GridLayout" colCount="3">
+      <Label id="lblTableMaintenance" text="Table Maintenance:" labelFor="inTableMaintenance"/>
+      <InputField id="inTableMaintenance" value="/tjc/p00t" width="250px" />
+      <TextView id="tvSpacer1" text="" />
+
+      <Label id="lblRequest" text="Request*" required="true" labelFor="inRequest"/>
+      <InputField id="inRequest" value="IS4K901472" width="150px" />
+      <TextView id="tvRequestDescription" text="Customizing request" width="150px" />
+
+      <Label id="lblShortDescription" text="Short Description" labelFor="inShortDescription"/>
+      <InputField id="inShortDescription" value="Do Not Transport" width="250px" />
+      <TextView id="tvSpacer2" text="" />
+
+      <LayoutContainer id="buttonContainer" layout="FlowLayout" hAlign="right">
+        <LayoutData elementId="buttonContainer" colSpan="3"/>
+        <Button id="btnOwnRequests" text="Own Requests" tooltip="Show own requests" imageSource="~icons/checkmark.gif" onAction="onActionOwnRequests"/>
+        <Button id="btnCancel" text="" tooltip="Cancel and close" imageSource="~icons/cancel.gif" onAction="onActionCancel"/>
+      </LayoutContainer>
+    </Group>
+  </View>
+  <Controller name="CustomizingRequestViewController">
+    <Methods>
+      <Method name="onActionOwnRequests" access="public">
+        <Parameters/>
+        <SourceCode>
+          <![CDATA[
+            // This method would typically handle the action of filtering or displaying
+            // only the customizing requests created or owned by the current user.
+            // Example:
+            // wdContext.currentContextElement().setOwnRequestsFilter(true);
+            // wdComponentAPI.getMessageManager().reportSuccess("Filtering by own requests.");
+          ]]>
+        </SourceCode>
+      </Method>
+      <Method name="onActionCancel" access="public">
+        <Parameters/>
+        <SourceCode>
+          <![CDATA[
+            // This method would handle the action of cancelling the dialog.
+            // If this view is displayed in a popup window, it would typically close it.
+            // Example:
+            // wdComponentAPI.getWindowManager().getCurrentWindow().destroy();
+            // wdComponentAPI.getMessageManager().reportInformation("Customizing request operation cancelled.");
+          ]]>
+        </SourceCode>
+      </Method>
+    </Methods>
+  </Controller>
+</WebDynpro>
