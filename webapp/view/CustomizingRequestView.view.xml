@@ -1,18 +1,40 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mvc:View xmlns:mvc="sap.ui.core.mvc"
-  xmlns="sap.m"
-  xmlns:layout="sap.ui.layout"
-  xmlns:form="sap.ui.layout.form"
-  xmlns:core="sap.ui.core"
-  xmlns:richtexteditor="sap.ui.richtexteditor"
-  xmlns:viz="sap.viz.ui5"
-  controllerName="preview.app.controller.CustomizingRequestView"
-  displayBlock="true">
-  <Page title="CustomizingRequestView" enableScrolling="true">
-    <content>
-      <Title id="title_mxa7i9k5" text="Customizing request in SAP"/>
-      <form:FormContainer id="dialogContent">
-      </form:FormContainer>
-    </content>
-  </Page>
+<mvc:View
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:layout="sap.ui.layout"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:core="sap.ui.core"
+	controllerName="converted.customizingrequestview.controller.CustomizingRequestView"
+	displayBlock="true">
+	<Page title="Customizing Request in SAP" enableScrolling="true">
+		<content>
+			<form:SimpleForm id="dialogContent" labelSpanL="3" labelSpanM="3" adjustLabelSpan="false" emptySpanL="12" emptySpanM="12"
+				editable="true">
+				<form:FormElement label="Table Maintenance:">
+					<form:fields>
+						<Input id="inTableMaintenance" value="/tjc/p00t" aria-label="Table Maintenance Input"/>
+					</form:fields>
+				</form:FormElement>
+				<form:FormElement label="Request*" required="true">
+					<form:fields>
+						<Input id="inRequest" value="IS4K901472" aria-label="Request Input" aria-required="true"/>
+						<Text id="tvRequestDescription" text="Customizing request" aria-label="Request Description"/>
+					</form:fields>
+				</form:FormElement>
+				<form:FormElement label="Short Description">
+					<form:fields>
+						<Input id="inShortDescription" value="Do Not Transport" aria-label="Short Description Input"/>
+					</form:fields>
+				</form:FormElement>
+				<layout:Grid defaultSpan="L2 M12 S12">
+					<layout:content>
+						<Button id="btnOwnRequests" text="Own Requests" press="onActionOwnRequests" tooltip="Show own requests"
+							aria-label="Own Requests Button"/>
+						<Button id="btnCancel" text="Cancel" press="onActionCancel" tooltip="Cancel and close"
+							aria-label="Cancel Button"/>
+					</layout:content>
+				</layout:Grid>
+			</form:SimpleForm>
+		</content>
+	</Page>
 </mvc:View>
